@@ -15,12 +15,18 @@ with st.sidebar.expander("Preço do produto"):
 with st.sidebar.expander("Data da compra"):
     data_compra = st.date_input("Selecione a data", (df["Data da Compra"].min(), df["Data da Compra"].max()))
 
-query = f"""
-`Categoria do Produto` in @categorias and \
-@preco[0] <= Preço <= @preco[1] and \
-@data_compra[0] <= `Data da Compra` <= @data_compra[1]
-"""
-
+if len(data_compra) == 2:
+    query = f"""
+    `Categoria do Produto` in @categorias and \
+    @preco[0] <= Preço <= @preco[1] and \
+    @data_compra[0] <= `Data da Compra` <= @data_compra[1]
+    """
+else:
+    query = f"""
+    `Categoria do Produto` in @categorias and \
+    @preco[0] <= Preço <= @preco[1] and \
+    `Data da Compra` == @data_compra[0]
+    """
 filtro_dados = df.query(query)
 filtro_dados = filtro_dados[colunas]
 st.markdown(f"A tabela possui :blue[{filtro_dados.shape[0]}] linhas e :blue[{filtro_dados.shape[1]}] colunas")
