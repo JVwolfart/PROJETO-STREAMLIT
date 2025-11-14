@@ -17,7 +17,7 @@ df_rec_estado = df.drop_duplicates(subset="Local da compra")[["Local da compra",
 
 df_rec_mensal = df.set_index("Data da Compra").groupby(pd.Grouper(freq="ME"))["Preço"].sum().reset_index()
 df_rec_mensal["Ano"] = df_rec_mensal["Data da Compra"].dt.year
-df_rec_mensal["Mes"] = df_rec_mensal["Data da Compra"].dt.month_name(locale="pt_BR.UTF-8")
+df_rec_mensal["Mes"] = df_rec_mensal["Data da Compra"].dt.month_name()
 #print(df_rec_mensal)
 
 #print(df_rec_mensal)
